@@ -1,0 +1,85 @@
+{
+  "file": "contents/blog/translation/linear-ci-bottleneck-reworked/index.md",
+  "source_url": "https://linear.app/now/ci-bottleneck-reworked",
+  "mode": "thorough",
+  "threshold": 9.5,
+  "created_at": "20261002T153228Z",
+  "analysis": {
+    "sentences_analyzed": 83,
+    "below_threshold": 10,
+    "avg_score_part1": 9.38,
+    "avg_score_part2": 9.67
+  },
+  "screening": {
+    "rejected": [
+      {
+        "id": "A1",
+        "line": 45,
+        "reason": "최고점 옵션이 quite(완전히) hedge 탈락"
+      },
+      {
+        "id": "A2",
+        "line": 64,
+        "reason": "verifier가 명확화한 각각 이틀을 모호하게 되돌림"
+      },
+      {
+        "id": "A5",
+        "line": 43,
+        "reason": "wanted를 요청을 받았다로 바꿔 발화 추가(1차 T2 재현)"
+      },
+      {
+        "id": "B5",
+        "line": 160,
+        "reason": "옵션 전원 러너 시간 또는 자체 탈락, 이는 번역투"
+      },
+      {
+        "id": "B6",
+        "line": 168,
+        "reason": "배운 것을 배운 원리로 범위 축소(verifier 지적 재현)"
+      }
+    ],
+    "kept_original": [
+      {
+        "id": "B2",
+        "line": 106,
+        "reason": "개선 폭 작고 연결감 소실"
+      }
+    ]
+  },
+  "applied": [
+    {
+      "id": "P1",
+      "line": 82
+    },
+    {
+      "id": "P2",
+      "line": 96
+    },
+    {
+      "id": "P3",
+      "line": 134,
+      "note": "델타 FAIL(marked as 소실) 후 verifier 제안으로 재수정, 재검증 IMPROVED"
+    },
+    {
+      "id": "P4",
+      "line": 156
+    }
+  ],
+  "residual_fixes": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "delta_verification": {
+    "first": "FAIL 2건(R6,P3 동일 원인 L134)",
+    "second": "PASS (P3b IMPROVED)"
+  },
+  "integrity_gate": "PASS (경고 0건)",
+  "observations_for_learner": [
+    "haiku batch가 verifier 수정(hedge, 명확화, 발화 추가 금지)을 되돌리는 옵션을 최고점으로 제시: 10건 중 5건 기각",
+    "이미지 캡션의 marked as(표시)가 연속 수정에서 사실 단정으로 바뀌는 회귀: 캡션은 묘사 틀 유지"
+  ]
+}
