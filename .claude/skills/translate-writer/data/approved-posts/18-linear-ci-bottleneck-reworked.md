@@ -1,11 +1,11 @@
 ---
 title: "[번역] AI 코딩이 병목으로 만든 CI를 속도에 맞춰 다시 설계했습니다"
 description: "Linear가 AI 코딩으로 병목이 된 CI를 시스템 관점에서 다시 설계해, 테스트 모음이 네 배 가까이 늘었는데도 PR 대기 시간을 5분 남짓으로 줄인 과정을 번역했습니다. 인프라 교체, 린트, 체크아웃, 샤딩까지 다룹니다."
-pubDatetime: 2026-10-02T05:34:54Z
-modDatetime: 2026-10-02T05:34:54Z
+pubDatetime: 2026-12-08T17:06:24Z
+modDatetime: 2026-12-08T17:06:24Z
 tags: ["translation", "ci", "devops", "performance", "typescript"]
 featured: false
-draft: true
+draft: false
 ---
 
 > 이 문서는 [AI coding has made CI a bottleneck, so we reworked ours to keep up](https://linear.app/now/ci-bottleneck-reworked)의 한글 번역입니다.
