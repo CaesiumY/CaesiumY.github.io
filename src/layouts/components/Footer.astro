@@ -35,10 +35,11 @@ const { noMarginTop = false } = Astro.props;
       </a>
       <a
         href="/llms.txt"
-        class="text-sm hover:text-accent hover:underline focus-visible:underline"
-        title="AI 에이전트용 사이트 안내"
+        class="inline-flex items-center hover:text-accent focus-visible:text-accent"
+        title="llms.txt: AI 에이전트용 사이트 안내"
       >
-        llms.txt
+        <Icon name="ph:robot" size={20} class="scale-125" />
+        <span class="sr-only">llms.txt (AI 에이전트용 사이트 안내)</span>
       </a>
     </div>
     <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
