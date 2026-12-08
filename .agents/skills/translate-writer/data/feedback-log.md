@@ -7,10 +7,10 @@
 
 ## 피드백 통계
 
-- 총 피드백 수: 16
-- 긍정 피드백: 16
+- 총 피드백 수: 17
+- 긍정 피드백: 17
 - 부정 피드백: 0
-- 승인된 번역: 16
+- 승인된 번역: 17
 - 거절된 번역: 0
 
 ---
@@ -66,6 +66,93 @@
 저장 경로: `.agents/skills/translate-writer/data/approved-posts/17-ai-native-sdlc-playbook.md`
 
 심링크 경로: `.agents/skills/translate-writer/data/samples/17-ai-native-sdlc-playbook.md` (메인 루프가 등록)
+
+---
+
+### 2026-10-03
+
+**원문**: AI coding has made CI a bottleneck, so we reworked ours to keep up (https://linear.app/now/ci-bottleneck-reworked, Linear, Mufeez Amjad, 2026-09-21)
+
+**번역 제목**: [번역] AI 코딩이 병목으로 만든 CI를 속도에 맞춰 다시 설계했습니다
+
+**유형**: 승인 (GATE 2 ✅, 문장 단위 피드백 없음. polish는 사용자가 "추천대로" 적용 지시)
+
+**모드**: thorough
+
+**검토 점수 이력**:
+
+| 라운드 | Reviewer | Verifier | 결과 |
+|--------|----------|----------|------|
+| R1 | 7.45/10 | 8.3/10 PASS | Reviewer 자연스러움 감점 |
+| R2 | 7.6/10 | 8.3/10 PASS | 보정 계속 |
+| R3 (최종) | 8.2/10 (자연스러움 7·어휘 9·흐름 9·개발자맥락 9) | 8.3/10 (의미 8·기술 9·뉘앙스 8) | PASS |
+
+**체감 점수**: 미제공 (수정 요청 없이 승인 → calibration divergence 분석 대상 아님)
+
+**검토 횟수**: 3회 (reviewer 7.45 → 7.6 → 8.2, verifier 3회 모두 8.3 PASS)
+
+**원문 특성**:
+- **스타일**: 기업 엔지니어링 블로그 (Linear, 저자 개인이 "저희" 시점으로 서술)
+- **주제**: AI 코딩으로 병목이 된 CI의 재설계. 러너 교체, `tsgo`, 린트, 체크아웃, 샤딩, `isolate: false` 모듈 상태 공유 등 최적화 사례
+- **특징**: 헤딩이 `###`부터 시작, 이미지 3개를 원격 핫링크로 유지, 수치와 커맨드가 많아 무결성 게이트 필수
+
+**승인 전 추가 반영 사항**:
+- 클리퍼 소스에서 헤딩 2개("Make checkout more resilient", "Make test execution more efficient")가 통째로 누락되어 라이브 페이지 헤딩 목록으로 교차 확인 후 복원
+- 헤딩 끝 U+2060, `·`, `Copy link` 잔재 제거. 헤딩을 한 단계씩 올려 `## 목차`·`## 핵심 요약`과 위계 정렬
+- polish(haiku) 옵션 10건 중 5건이 verifier 수정(hedge "완전히", 명확화 "각각 이틀", 발화 추가 금지, "배운 것" 범위)을 되돌려 기각 (근거: `.claude/polish-reports/linear-ci-bottleneck-reworked-20261002T153228Z.json`)
+- 번역 안내 아래 "원저작자의 허락을 받아 번역했습니다." 문구는 사용자 요청으로 제거
+
+**polish 리포트 observations_for_learner (2건)**:
+
+| 유형 | 증상 |
+|------|------|
+| verifier 수정 되돌림 | haiku batch가 verifier 수정(hedge, 명확화, 발화 추가 금지)을 되돌리는 옵션을 최고점으로 냄: 10건 중 5건 기각 |
+| 이미지 캡션 회귀 | 캡션의 "marked as"(표시)가 연속 수정 중 사실 단정으로 회귀: 캡션은 이미지 묘사 틀 유지 |
+
+**추출된 스타일 규칙**:
+
+| 항목 | 패턴 | 지양 | 권장 |
+|------|------|------|------|
+| 클리퍼 헤딩 누락 | 소스에서 헤딩 2개가 통째로 사라짐 | 클리퍼 소스만 믿고 번역 | 라이브 페이지 헤딩 목록과 교차 확인 |
+| 헤딩 잔재 | 끝에 U+2060, `·`, `Copy link` | 잔재 포함 번역 | 모두 제거 |
+| 헤딩 위계 | 원문이 `###`부터 시작 | 원문 위계 그대로 유지 | `## 목차`·`## 핵심 요약`에 맞춰 한 단계씩 상향 |
+| polish verifier 수정 되돌림 | haiku가 원문 없이 윤문 | 최고점 옵션 자동 채택 | 직전 verifier 수정 대상 문장이면 기각 + 델타 재검증 |
+| 이미지 캡션 | "marked as"가 사실 단정으로 회귀 | 캡션에서 표시를 사실로 단정 | 이미지 묘사 틀 유지 |
+| 연결어미 뒤 습관적 쉼표 | 31회 → 자연스러움 7점 | 연결어미마다 쉼표 | 1차 번역부터 억제 |
+| 반복어 분산 | hedge까지 같이 삭제 | hedge 삭제 | hedge 유지, "저희는" 연속 주어는 생략 |
+| 범위 표기 | 단일 `~` | `44~73초` | `44-73초` (GFM 취소선 회피) |
+| 허락 문구 | 번역 안내 아래 허락 문구 줄 | 기본 구조에 포함 | 기본 구조에서 제외 |
+
+**style-guide.md 업데이트** (백업: `style-history/style-guide-20261003-004451.md`):
+- "반드시 피해야 할 표현" 표에 4행 추가 (연결어미 뒤 습관적 쉼표, 반복어 분산 시 hedge 삭제, "저희는" 연속 주어, 범위 표기 `~`)
+- "polish 단계의 함정" 표에 "verifier 수정 되돌림" 행 추가
+- "원문 소스 형식 검증 (클리퍼 export 주의)"에 헤딩 누락, 헤딩 끝 잔재, `###` 시작 위계 3항 추가
+- "필수 요소"의 번역 안내 blockquote에 허락 문구 줄 기본 제외 규칙 추가
+- "이미지 alt 텍스트 규칙"에 캡션 묘사 틀 유지 항목 추가
+- "용어집에 추가 제안 용어" 표에 10건 추가 (당시 미반영 표기, 이후 반영 완료로 갱신)
+- 학습된 패턴 히스토리에 2026-10-03 행, 분석 대상 샘플에 17번으로 추가(main 병합 시 18번으로 재번호), 마지막 업데이트 날짜 2026-10-03으로 갱신
+
+**glossary.md 업데이트 제안 (사용자 승인 후 2026-10-03 glossary.md 반영 완료)**:
+
+| 원문 | 번역 | 비고 |
+|------|------|------|
+| critical path | 크리티컬 패스(critical path) | 첫 등장 시 병기 |
+| shard | 샤드 | |
+| merge queue | 머지 큐 | |
+| change-detection job | 변경 감지 잡 | |
+| composite action | 컴포짓 액션 | |
+| sticky disk | 스티키 디스크 | |
+| cache marker | 캐시 마커(cache marker) | 첫 등장 시 병기 |
+| setup | 준비 작업 | 한 문서 내 통일 |
+| runner time / machine time / runner-minutes | 러너 시간 / 머신 시간 / 러너 사용 시간 | 세 개념 구분 |
+| tail latency | 꼬리 지연(tail latency) | 첫 등장 시 병기 |
+
+**Calibration divergence**: 사용자 체감 점수 미제공 → 기록 생략
+
+**승인된 번역 저장**:
+
+저장 경로: `.claude/skills/translate-writer/data/approved-posts/18-linear-ci-bottleneck-reworked.md`
+samples 심링크: `.claude/skills/translate-writer/data/samples/18-linear-ci-bottleneck-reworked.md` (git mode 120000, `git update-index --cacheinfo`로 등록)
 
 ---
 
@@ -876,6 +963,10 @@
 | 클리퍼(clippings) 소스 아티팩트 | 낮음 → 중간 | 원문 소스 형식 검증 규칙 확장 |
 | polish batch(haiku) 반복 함정 (스타일 위반·평서체·중복·한정어 탈락·이스케이프) | 신규 | "polish 단계의 함정"에 검증 체크리스트 신설 |
 | 이미지 내용이 이미지 안에만 있을 때 캡션 처리 | 신규 | "이미지 alt 텍스트 규칙" 뒤에 캡션/로컬 소싱 소섹션 신설 |
+| polish(haiku)의 verifier 수정 되돌림 | 신규 | "polish 단계의 함정" 표에 유형 추가 + 델타 재검증 |
+| 클리퍼 헤딩 누락·잔재(U+2060, `·`, Copy link) | 신규 | 원문 소스 형식 검증에 3항 추가 |
+| 연결어미 뒤 습관적 쉼표 | 신규 | "반드시 피해야 할 표현" 표에 추가 |
+| 번역 안내 허락 문구 | 신규 | "필수 요소"에서 기본 구조 제외 명시 |
 | 번역자 설명 구분·반복 소제목 h4 목차 폭증·stage/step 오역 (장문 플레이북) | 신규 | "장문 플레이북·가이드형 번역", "반복 소제목과 장문 번역 방식", "(옮긴이: ...)" 규칙 신설 |
 
 ---
@@ -898,6 +989,7 @@
 | 2026-07-27 | The new rules of context engineering for Claude 5 generation models | [번역] Claude 5세대 모델을 위한 컨텍스트 엔지니어링의 새로운 규칙 | R 8.1 / V 8.1 (R2/R3) |
 | 2026-08-22 | 16 little UI design tips that make a big impact | [번역] 작지만 확실한 효과를 내는 UI 디자인 팁 16가지 | R 8.75 / V 8.8 |
 | 2026-08-22 | Maximizing the value of your Claude Code sessions | [번역] Claude Code 세션의 가치를 극대화하는 방법 | R 8.0 / V 8.5 (R2) |
+| 2026-10-03 | AI coding has made CI a bottleneck, so we reworked ours to keep up | [번역] AI 코딩이 병목으로 만든 CI를 속도에 맞춰 다시 설계했습니다 | R 8.2 / V 8.3 (R3) |
 | 2026-10-11 | The AI-Native SDLC playbook | [번역] AI 네이티브 SDLC(소프트웨어 개발 생명주기) 플레이북 | 미기록 (PR #189 발행) |
 
 ---
@@ -940,6 +1032,16 @@
 | 2026-07-27 | rubric | 루브릭 (rubric) | translation-learner | 반영 완료 |
 | 2026-07-27 | agent harness | 에이전트 하네스 (agent harness) | translation-learner | 반영 완료 |
 | 2026-07-27 | myth | 오해 | translation-learner | 반영 완료 |
+| 2026-10-03 | critical path | 크리티컬 패스(critical path) | translation-learner | 반영 완료 |
+| 2026-10-03 | shard | 샤드 | translation-learner | 반영 완료 |
+| 2026-10-03 | merge queue | 머지 큐 | translation-learner | 반영 완료 |
+| 2026-10-03 | change-detection job | 변경 감지 잡 | translation-learner | 반영 완료 |
+| 2026-10-03 | composite action | 컴포짓 액션 | translation-learner | 반영 완료 |
+| 2026-10-03 | sticky disk | 스티키 디스크 | translation-learner | 반영 완료 |
+| 2026-10-03 | cache marker | 캐시 마커(cache marker) | translation-learner | 반영 완료 |
+| 2026-10-03 | setup | 준비 작업 | translation-learner | 반영 완료 |
+| 2026-10-03 | runner time / machine time / runner-minutes | 러너 시간 / 머신 시간 / 러너 사용 시간 | translation-learner | 반영 완료 |
+| 2026-10-03 | tail latency | 꼬리 지연(tail latency) | translation-learner | 반영 완료 |
 | 2026-10-11 | Build(SDLC 단계) | 구현 | translation-learner | 반영 완료 |
 | 2026-10-11 | play / stage / step | 플레이 / 단계 / 걸음·절차 | translation-learner | 반영 완료 |
 | 2026-10-11 | control band, audit trail, source of truth, system of record | 관리 범위, 감사 추적, 단일 진실 공급원, 기록의 원천 (각 괄호 병기) | translation-learner | 반영 완료 |

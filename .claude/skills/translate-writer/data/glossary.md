@@ -105,6 +105,16 @@
 | Server Side Rendering (SSR) | 서버 사이드 렌더링 | |
 | Incremental Static Regeneration (ISR) | 증분 정적 재생성 | |
 | Partial Pre-Rendering (PPR) | 부분 사전 렌더링 | |
+| critical path | 크리티컬 패스(critical path) | CI에서 전체 완료 시간을 좌우하는 잡 경로. 첫 등장 시 병기 후 "크리티컬 패스" |
+| shard | 샤드 | 테스트를 나눠 병렬 실행하는 단위 |
+| merge queue | 머지 큐 | GitHub merge queue 등 |
+| change-detection job | 변경 감지 잡 | 바뀐 경로를 판별해 후속 잡 실행 여부를 정하는 잡 |
+| composite action | 컴포짓 액션 | GitHub Actions 용어 |
+| sticky disk | 스티키 디스크 | 러너 간 유지되는 디스크 |
+| cache marker | 캐시 마커(cache marker) | 첫 등장 시 병기 후 "캐시 마커" |
+| setup | 준비 작업 | 잡 본 작업 전의 체크아웃, 설치, DB 준비 등. 한 문서 내 통일 |
+| runner time / machine time / runner-minutes | 러너 시간 / 머신 시간 / 러너 사용 시간 | 세 개념을 구분해 번역. PR 대기 시간(벽시계)과 별개로 비용에 비례하는 누적 사용량 |
+| tail latency | 꼬리 지연(tail latency) | 첫 등장 시 병기 후 "꼬리 지연" |
 
 ### 의역 및 문체 관련 용어
 
@@ -225,6 +235,7 @@
 | 2026-07-03 | Vibe Coder vs Software Engineer 번역 승인: time to safe merge, vibe coding/vibe coder, contributor poker 추가 |
 | 2026-07-27 | Claude 5세대 컨텍스트 엔지니어링 번역 승인: unhobbling(발목 풀어주기), progressive disclosure(점진적 공개), deferred loading(지연 로딩), rubric(루브릭), agent harness(에이전트 하네스), myth→오해 추가. Context Engineering은 기존 등재 항목과 중복 확인되어 스킵 |
 | 2026-08-22 | Maximizing Claude Code sessions 번역 승인: prefill(프리필), decode(디코드), effort level(effort 레벨), thinking tokens(생각 토큰), quiet flag(quiet 플래그), bust the cache(캐시를 깨뜨리다) 추가 |
+| 2026-10-03 | Linear CI 병목 개선기 번역 승인 후 사용자 반영 요청: critical path, shard, merge queue, change-detection job, composite action, sticky disk, cache marker, setup(준비 작업), runner time/machine time/runner-minutes, tail latency 추가 (빌드/배포 관련). 기존 항목과 중복 없음 |
 | 2026-10-11 | AI 네이티브 SDLC 플레이북 번역 승인: Build(SDLC 단계)→구현, play, stage/step 구분, control band, approval gate, artifact, audit trail, source of truth, system of record, managed settings/managed-only keys, evals, plan mode, "N단계: 이름" 교차 참조, 라벨 번역(Traditional/AI-native, Getting started, Prerequisites, How to run/measure it, Leading/Lagging indicator, Sidebar, Worked example) 추가. hooks·skills·subagent·worktree·headless는 기존 항목과 중복이라 스킵 |
 
 ---
