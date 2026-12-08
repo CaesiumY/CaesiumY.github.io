@@ -329,16 +329,16 @@
 | line height | 줄 간격(line height) | 텍스트 두 줄 사이의 수직 거리 |
 | contrast ratio | 명암비(contrast ratio) | 두 색상 사이 밝기 차이 지표, "대비"와 혼용 가능 |
 | typeface / font | 서체 / 폰트 | typeface는 폰트 묶음(예: Helvetica), font는 그 안에서 굵기, 크기별로 갈라지는 변형(예: Helvetica Bold) |
-| critical path | 크리티컬 패스(critical path) | CI에서 전체 완료 시간을 좌우하는 잡 경로 (제안, 2026-10-03, glossary.md 미반영: 사용자 승인 대기) |
-| shard | 샤드 | 테스트를 나눠 병렬 실행하는 단위 (제안, 미반영) |
-| merge queue | 머지 큐 | (제안, 미반영) |
-| change-detection job | 변경 감지 잡 | 바뀐 경로를 판별해 후속 잡 실행 여부를 정하는 잡 (제안, 미반영) |
-| composite action | 컴포짓 액션 | GitHub Actions 용어 (제안, 미반영) |
-| sticky disk | 스티키 디스크 | 러너 간 유지되는 디스크 (제안, 미반영) |
-| cache marker | 캐시 마커(cache marker) | 첫 등장 시 병기 (제안, 미반영) |
-| setup | 준비 작업 | 잡 본 작업 전의 체크아웃, 설치, DB 준비 등. 한 문서 내 통일 (제안, 미반영) |
-| runner time / machine time / runner-minutes | 러너 시간 / 머신 시간 / 러너 사용 시간 | 세 개념을 구분해 번역: PR 대기 시간(벽시계)과 별개로 비용에 비례하는 누적 사용량 (제안, 미반영) |
-| tail latency | 꼬리 지연(tail latency) | 첫 등장 시 병기 (제안, 미반영) |
+| critical path | 크리티컬 패스(critical path) | CI에서 전체 완료 시간을 좌우하는 잡 경로 (2026-10-03, glossary.md 반영 완료) |
+| shard | 샤드 | 테스트를 나눠 병렬 실행하는 단위 (glossary.md 반영 완료) |
+| merge queue | 머지 큐 | (glossary.md 반영 완료) |
+| change-detection job | 변경 감지 잡 | 바뀐 경로를 판별해 후속 잡 실행 여부를 정하는 잡 (glossary.md 반영 완료) |
+| composite action | 컴포짓 액션 | GitHub Actions 용어 (glossary.md 반영 완료) |
+| sticky disk | 스티키 디스크 | 러너 간 유지되는 디스크 (glossary.md 반영 완료) |
+| cache marker | 캐시 마커(cache marker) | 첫 등장 시 병기 (glossary.md 반영 완료) |
+| setup | 준비 작업 | 잡 본 작업 전의 체크아웃, 설치, DB 준비 등. 한 문서 내 통일 (glossary.md 반영 완료) |
+| runner time / machine time / runner-minutes | 러너 시간 / 머신 시간 / 러너 사용 시간 | 세 개념을 구분해 번역: PR 대기 시간(벽시계)과 별개로 비용에 비례하는 누적 사용량 (glossary.md 반영 완료) |
+| tail latency | 꼬리 지연(tail latency) | 첫 등장 시 병기 (glossary.md 반영 완료) |
 
 ---
 

@@ -77,10 +77,10 @@
 - "원문 소스 형식 검증 (클리퍼 export 주의)"에 헤딩 누락, 헤딩 끝 잔재, `###` 시작 위계 3항 추가
 - "필수 요소"의 번역 안내 blockquote에 허락 문구 줄 기본 제외 규칙 추가
 - "이미지 alt 텍스트 규칙"에 캡션 묘사 틀 유지 항목 추가
-- "용어집에 추가 제안 용어" 표에 10건 추가 (미반영 표기)
+- "용어집에 추가 제안 용어" 표에 10건 추가 (당시 미반영 표기, 이후 반영 완료로 갱신)
 - 학습된 패턴 히스토리에 2026-10-03 행, 분석 대상 샘플에 17번 추가, 마지막 업데이트 날짜 2026-10-03으로 갱신
 
-**glossary.md 업데이트 제안 (사용자 승인 대기, glossary.md 미반영)**:
+**glossary.md 업데이트 제안 (사용자 승인 후 2026-10-03 glossary.md 반영 완료)**:
 
 | 원문 | 번역 | 비고 |
 |------|------|------|
@@ -978,16 +978,16 @@ samples 심링크: `.claude/skills/translate-writer/data/samples/17-linear-ci-bo
 | 2026-07-27 | rubric | 루브릭 (rubric) | translation-learner | 반영 완료 |
 | 2026-07-27 | agent harness | 에이전트 하네스 (agent harness) | translation-learner | 반영 완료 |
 | 2026-07-27 | myth | 오해 | translation-learner | 반영 완료 |
-| 2026-10-03 | critical path | 크리티컬 패스(critical path) | translation-learner | 제안 (승인 대기) |
-| 2026-10-03 | shard | 샤드 | translation-learner | 제안 (승인 대기) |
-| 2026-10-03 | merge queue | 머지 큐 | translation-learner | 제안 (승인 대기) |
-| 2026-10-03 | change-detection job | 변경 감지 잡 | translation-learner | 제안 (승인 대기) |
-| 2026-10-03 | composite action | 컴포짓 액션 | translation-learner | 제안 (승인 대기) |
-| 2026-10-03 | sticky disk | 스티키 디스크 | translation-learner | 제안 (승인 대기) |
-| 2026-10-03 | cache marker | 캐시 마커(cache marker) | translation-learner | 제안 (승인 대기) |
-| 2026-10-03 | setup | 준비 작업 | translation-learner | 제안 (승인 대기) |
-| 2026-10-03 | runner time / machine time / runner-minutes | 러너 시간 / 머신 시간 / 러너 사용 시간 | translation-learner | 제안 (승인 대기) |
-| 2026-10-03 | tail latency | 꼬리 지연(tail latency) | translation-learner | 제안 (승인 대기) |
+| 2026-10-03 | critical path | 크리티컬 패스(critical path) | translation-learner | 반영 완료 |
+| 2026-10-03 | shard | 샤드 | translation-learner | 반영 완료 |
+| 2026-10-03 | merge queue | 머지 큐 | translation-learner | 반영 완료 |
+| 2026-10-03 | change-detection job | 변경 감지 잡 | translation-learner | 반영 완료 |
+| 2026-10-03 | composite action | 컴포짓 액션 | translation-learner | 반영 완료 |
+| 2026-10-03 | sticky disk | 스티키 디스크 | translation-learner | 반영 완료 |
+| 2026-10-03 | cache marker | 캐시 마커(cache marker) | translation-learner | 반영 완료 |
+| 2026-10-03 | setup | 준비 작업 | translation-learner | 반영 완료 |
+| 2026-10-03 | runner time / machine time / runner-minutes | 러너 시간 / 머신 시간 / 러너 사용 시간 | translation-learner | 반영 완료 |
+| 2026-10-03 | tail latency | 꼬리 지연(tail latency) | translation-learner | 반영 완료 |
 
 ---
 
