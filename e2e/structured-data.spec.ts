@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 
+import { SITE } from "../src/config";
 import { TEST_POST_URL } from "./fixtures/test-posts";
 
 /**
@@ -114,8 +115,23 @@ test.describe("JSON-LD 구조화 데이터", () => {
     await expect(
       page.locator("main section[data-pagefind-ignore]")
     ).toHaveCount(0);
-    await expect(
-      page.locator('a[href*="/resume"], a[href*="/portfolio"]')
-    ).toHaveCount(0);
+
+    // href 부분 문자열로 찾으면 /portfolio-xxx 같은 무관한 경로에도 걸린다.
+    // 이 사이트를 가리키는 링크만 골라(본문이 절대 주소로 쓸 수 있으니
+    // SITE.website도 포함) 사이트맵 검사와 같은 규칙, 즉 경로명의 후행 슬래시만
+    // 정규화한 완전 일치로 본다. 외부 사이트의 /portfolio는 대상이 아니다.
+    const linkedPaths = await page.locator("a[href]").evaluateAll(
+      (anchors, siteOrigin) =>
+        anchors
+          .filter(anchor => anchor instanceof HTMLAnchorElement)
+          .map(anchor => anchor.href)
+          .filter(href => URL.canParse(href))
+          .map(href => new URL(href))
+          .filter(url => [location.origin, siteOrigin].includes(url.origin))
+          .map(url => url.pathname.replace(/\/+$/, "")),
+      new URL(SITE.website).origin
+    );
+    expect(linkedPaths).not.toContain("/resume");
+    expect(linkedPaths).not.toContain("/portfolio");
   });
 });
