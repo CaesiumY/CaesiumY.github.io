@@ -4,6 +4,7 @@ import Footer from "@/layouts/components/Footer.astro";
 import Breadcrumb from "@/layouts/components/Breadcrumb.astro";
 import Layout from "./Layout.astro";
 import { SITE } from "@/config";
+import { isNoindex } from "@/utils/isNoindex";
 import PdfDownloadButton from "@/features/about/components/PdfDownloadButton.astro";
 
 export interface Props {
@@ -17,7 +18,7 @@ export interface Props {
 }
 
 const { frontmatter, sectionId, pdfFileName } = Astro.props;
-const noindex = /noindex|none/i.test(frontmatter.robots ?? "");
+const noindex = isNoindex(frontmatter.robots);
 ---
 
 <Layout

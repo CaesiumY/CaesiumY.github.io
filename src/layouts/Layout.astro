@@ -5,6 +5,7 @@ import {
   PUBLIC_GOOGLE_ANALYTICS_ID,
 } from "astro:env/client";
 import { SITE } from "@/config";
+import { isNoindex } from "@/utils/isNoindex";
 import "@/styles/global.css";
 import SonnerProvider from "@/components/SonnerProvider";
 
@@ -40,8 +41,7 @@ const keywords = tags.length > 0 ? tags : SITE.keywords;
 const socialImageURL = new URL(ogImage, Astro.url);
 
 // noindex 페이지는 검색엔진이 색인하지 않으므로 구조화 데이터를 싣지 않는다
-// robots 디렉티브는 대소문자를 구분하지 않으며 none = noindex + nofollow와 동등
-const noindex = /noindex|none/i.test(robots ?? "");
+const noindex = isNoindex(robots);
 
 // 저자 신원. 홈페이지와 프로필 페이지가 같은 엔티티를 가리켜야 검색엔진과
 // 에이전트가 둘을 한 사람으로 묶는다. @id를 정규 프로필 URL로 고정해 둔다.

@@ -77,12 +77,45 @@ test.describe("JSON-LD 구조화 데이터", () => {
     expect(root["@id"]).toBe(homeId);
   });
 
-  test("noindex 페이지에는 구조화 데이터가 없어야 함", async ({ page }) => {
+  test("noindex 페이지는 구조화 데이터를 생략하고 검색 색인을 차단해야 함", async ({
+    page,
+  }) => {
     for (const hiddenPath of ["/portfolio", "/resume"]) {
-      await page.goto(hiddenPath);
-      await expect(
-        page.locator('script[type="application/ld+json"]')
-      ).toHaveCount(0);
+      await test.step(hiddenPath, async () => {
+        await page.goto(hiddenPath);
+        await expect(
+          page.locator('script[type="application/ld+json"]')
+        ).toHaveCount(0);
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+          "content",
+          /noindex/i
+        );
+        await expect(
+          page.locator('main section[data-pagefind-ignore="all"]')
+        ).toHaveCount(1);
+      });
     }
+  });
+
+  test("비공개 프로필 경로는 사이트맵과 공개 소개 페이지 링크에서 제외되어야 함", async ({
+    page,
+    request,
+  }) => {
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.ok()).toBe(true);
+    const sitemapXml = await sitemapRes.text();
+    const sitemapPaths = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      ([, loc]) => new URL(loc).pathname.replace(/\/+$/, "")
+    );
+    expect(sitemapPaths).not.toContain("/resume");
+    expect(sitemapPaths).not.toContain("/portfolio");
+
+    await page.goto("/about");
+    await expect(
+      page.locator("main section[data-pagefind-ignore]")
+    ).toHaveCount(0);
+    await expect(
+      page.locator('a[href*="/resume"], a[href*="/portfolio"]')
+    ).toHaveCount(0);
   });
 });
