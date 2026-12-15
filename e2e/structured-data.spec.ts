@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 
+import { SITE } from "../src/config";
 import { TEST_POST_URL } from "./fixtures/test-posts";
 
 /**
@@ -77,8 +78,60 @@ test.describe("JSON-LD 구조화 데이터", () => {
     expect(root["@id"]).toBe(homeId);
   });
 
-  test("noindex 페이지에는 구조화 데이터가 없어야 함", async ({ page }) => {
-    await page.goto("/portfolio");
-    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+  test("noindex 페이지는 구조화 데이터를 생략하고 검색 색인을 차단해야 함", async ({
+    page,
+  }) => {
+    for (const hiddenPath of ["/portfolio", "/resume"]) {
+      await test.step(hiddenPath, async () => {
+        await page.goto(hiddenPath);
+        await expect(
+          page.locator('script[type="application/ld+json"]')
+        ).toHaveCount(0);
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+          "content",
+          /noindex/i
+        );
+        await expect(
+          page.locator('main section[data-pagefind-ignore="all"]')
+        ).toHaveCount(1);
+      });
+    }
+  });
+
+  test("비공개 프로필 경로는 사이트맵과 공개 소개 페이지 링크에서 제외되어야 함", async ({
+    page,
+    request,
+  }) => {
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.ok()).toBe(true);
+    const sitemapXml = await sitemapRes.text();
+    const sitemapPaths = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      ([, loc]) => new URL(loc).pathname.replace(/\/+$/, "")
+    );
+    expect(sitemapPaths).not.toContain("/resume");
+    expect(sitemapPaths).not.toContain("/portfolio");
+
+    await page.goto("/about");
+    await expect(
+      page.locator("main section[data-pagefind-ignore]")
+    ).toHaveCount(0);
+
+    // href 부분 문자열로 찾으면 /portfolio-xxx 같은 무관한 경로에도 걸린다.
+    // 이 사이트를 가리키는 링크만 골라(본문이 절대 주소로 쓸 수 있으니
+    // SITE.website도 포함) 사이트맵 검사와 같은 규칙, 즉 경로명의 후행 슬래시만
+    // 정규화한 완전 일치로 본다. 외부 사이트의 /portfolio는 대상이 아니다.
+    const linkedPaths = await page.locator("a[href]").evaluateAll(
+      (anchors, siteOrigin) =>
+        anchors
+          .filter(anchor => anchor instanceof HTMLAnchorElement)
+          .map(anchor => anchor.href)
+          .filter(href => URL.canParse(href))
+          .map(href => new URL(href))
+          .filter(url => [location.origin, siteOrigin].includes(url.origin))
+          .map(url => url.pathname.replace(/\/+$/, "")),
+      new URL(SITE.website).origin
+    );
+    expect(linkedPaths).not.toContain("/resume");
+    expect(linkedPaths).not.toContain("/portfolio");
   });
 });

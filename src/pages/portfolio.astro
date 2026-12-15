@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
-import PortfolioLayout from "@/layouts/PortfolioLayout.astro";
+import ProfilePageLayout from "@/layouts/ProfilePageLayout.astro";
 
 const entry = await getEntry("pages", "portfolio");
 if (!entry) {
@@ -9,6 +9,10 @@ if (!entry) {
 const { Content } = await render(entry);
 ---
 
-<PortfolioLayout frontmatter={entry.data}>
+<ProfilePageLayout
+  frontmatter={entry.data}
+  sectionId="portfolio"
+  pdfFileName="윤창식_Portfolio"
+>
   <Content />
-</PortfolioLayout>
+</ProfilePageLayout>

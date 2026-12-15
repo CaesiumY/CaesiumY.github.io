@@ -50,10 +50,11 @@ export const projects: Project[] = [
   // 개인 블로그
   {
     title: "CaesiumY Blog",
-    description: "Astro와 AstroPaper 템플릿으로 만든 개인 블로그입니다.",
+    description:
+      "Astro 기반 정적 기술 블로그. 멀티 에이전트 번역 파이프라인, 에이전트용 llms.txt와 원본 마크다운(.md) 경로, GitHub Actions 단일 머지 게이트(린트, 무결성 검사, 빌드, Playwright E2E)를 갖춰 운영한다.",
     githubUrl: "https://github.com/CaesiumY/CaesiumY.github.io",
-    liveUrl: "https://caesiumy.github.io",
-    techStack: ["Astro", "TypeScript", "TailwindCSS"],
+    liveUrl: "https://caesiumy.dev",
+    techStack: ["Astro", "TypeScript", "TailwindCSS", "Playwright"],
     date: new Date("2025-12-01"),
     featured: true,
     category: "personal",
