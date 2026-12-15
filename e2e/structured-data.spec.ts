@@ -78,7 +78,11 @@ test.describe("JSON-LD 구조화 데이터", () => {
   });
 
   test("noindex 페이지에는 구조화 데이터가 없어야 함", async ({ page }) => {
-    await page.goto("/portfolio");
-    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+    for (const hiddenPath of ["/portfolio", "/resume"]) {
+      await page.goto(hiddenPath);
+      await expect(
+        page.locator('script[type="application/ld+json"]')
+      ).toHaveCount(0);
+    }
   });
 });

@@ -14,11 +14,12 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { SITE } from "./src/config";
 
-// 사이트맵에서 제외할 페이지. /portfolio는 noindex이고, /projects는
+// 사이트맵에서 제외할 페이지. /portfolio와 /resume은 noindex이고, /projects는
 // SITE.showProjects가 꺼지면 404로 리다이렉트된다.
 const EXCLUDED_FROM_SITEMAP = new Set(
   [
     `${SITE.website}/portfolio`,
+    `${SITE.website}/resume`,
     ...(SITE.showProjects ? [] : [`${SITE.website}/projects`]),
   ].map(url => url.replace(/\/+$/, ""))
 );

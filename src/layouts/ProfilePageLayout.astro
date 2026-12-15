@@ -12,9 +12,12 @@ export interface Props {
     description?: string;
     robots?: string;
   };
+  sectionId: string;
+  pdfFileName?: string;
 }
 
-const { frontmatter } = Astro.props;
+const { frontmatter, sectionId, pdfFileName } = Astro.props;
+const noindex = /noindex|none/i.test(frontmatter.robots ?? "");
 ---
 
 <Layout
@@ -28,9 +31,9 @@ const { frontmatter } = Astro.props;
   <Breadcrumb />
   <main id="main-content">
     <section
-      id="portfolio"
-      class="app-prose mb-28 max-w-app prose-img:border-0"
-      data-pagefind-ignore="all"
+      id={sectionId}
+      class="printable-profile app-prose mb-28 max-w-app prose-img:border-0"
+      data-pagefind-ignore={noindex ? "all" : undefined}
     >
       <slot />
     </section>
@@ -38,5 +41,5 @@ const { frontmatter } = Astro.props;
   <Footer />
 
   <!-- PDF 다운로드 플로팅 버튼 -->
-  <PdfDownloadButton fileName="윤창식_Portfolio" />
+  <PdfDownloadButton fileName={pdfFileName} />
 </Layout>
