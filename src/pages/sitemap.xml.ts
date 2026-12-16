@@ -133,7 +133,7 @@ export const GET: APIRoute = async () => {
     { path: "/privacy/", lastmod: pageUpdatedAt("privacy") },
     // 코드로만 이루어진 페이지라 변경 시각을 알 방법이 없다.
     { path: "/search/" },
-    // /portfolio와 /resume은 noindex, /drafts는 dev 전용이므로 싣지 않는다.
+    // /drafts는 dev 전용이므로 싣지 않는다.
     ...(SITE.showProjects ? [{ path: "/projects/" }] : []),
   ];
 

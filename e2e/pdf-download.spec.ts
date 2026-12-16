@@ -17,10 +17,8 @@ const THEME_BUTTON = "#theme-btn";
 // 아래 기대값은 의도적인 하드코딩(회귀 가드): 소스의 prop 값이 바뀌면
 // 이 테스트가 깨져서 변경을 인지하도록 한다. 변경 시 함께 업데이트할 것.
 // - RESUME_FILE_NAME: PdfDownloadButton.astro의 기본 fileName prop
-//   (about, resume 페이지는 ProfilePageLayout에 pdfFileName 없이 사용)
+//   (about 페이지는 ProfilePageLayout에 pdfFileName 없이 사용)
 const RESUME_FILE_NAME = "윤창식_Resume";
-// - PORTFOLIO_FILE_NAME: portfolio.astro가 ProfilePageLayout에 넘기는 pdfFileName prop
-const PORTFOLIO_FILE_NAME = "윤창식_Portfolio";
 
 /**
  * window.print를 기록용 스텁으로 교체.
@@ -148,35 +146,6 @@ test.describe("PDF 다운로드 버튼 - 기본 동작", () => {
       true
     );
     await expect(page).toHaveTitle(originalTitle);
-  });
-
-  test("포트폴리오 페이지에서는 포트폴리오 파일명으로 인쇄되어야 함", async ({
-    page,
-  }) => {
-    // 회귀 가드: About/Portfolio가 스크립트를 공유하더라도 파일명은
-    // 페이지별 버튼에서 읽어야 한다 (About 기본값으로 하드코딩 방지)
-    await page.goto("/portfolio");
-    await expect(page.locator(PDF_BUTTON)).toBeVisible();
-
-    await page.locator(PDF_BUTTON).click();
-
-    const calls = await getPrintCalls(page);
-    expect(calls).toHaveLength(1);
-    expect(calls[0].titleAtPrint).toBe(PORTFOLIO_FILE_NAME);
-  });
-
-  test("개발자 이력서 페이지(/resume)에서도 기본 이력서 파일명으로 인쇄되어야 함", async ({
-    page,
-  }) => {
-    await page.goto("/resume");
-    await expect(page.locator(PDF_BUTTON)).toBeVisible();
-
-    await page.locator(PDF_BUTTON).click();
-
-    const calls = await getPrintCalls(page);
-    expect(calls).toHaveLength(1);
-    expect(calls[0].dataThemeAtPrint).toBe("light");
-    expect(calls[0].titleAtPrint).toBe(RESUME_FILE_NAME);
   });
 });
 
