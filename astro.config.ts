@@ -13,9 +13,7 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { SITE } from "./src/config";
-
-// /projects는 SITE.showProjects가 꺼지면 404로 리다이렉트된다.
-const projectsSitemapUrl = `${SITE.website.replace(/\/+$/, "")}/projects`;
+import { createProjectsSitemapFilter } from "./src/utils/projectsSitemapFilter.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -44,8 +42,7 @@ export default defineConfig({
     }),
     sitemap({
       // 비활성 /projects만 제외하고, 이름이 같은 다른 경로는 유지한다.
-      filter: page =>
-        SITE.showProjects || page.replace(/\/+$/, "") !== projectsSitemapUrl,
+      filter: createProjectsSitemapFilter(SITE),
     }),
   ],
   markdown: {
