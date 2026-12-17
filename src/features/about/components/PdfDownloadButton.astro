@@ -7,7 +7,7 @@
 // 버튼 엘리먼트에 직접 리스너를 달면 재방문 시 죽은 버튼이 된다.
 // ThemeToggle.astro와 동일하게 document 이벤트 위임 + 전역 플래그 패턴 사용.
 // 파일명은 define:vars 대신 data 속성으로 전달해 스크립트 내용을 정적으로 유지
-// (About/Portfolio 두 페이지가 같은 스크립트를 공유, 세션당 1회만 실행).
+// (View Transitions를 거쳐도 세션당 1회만 실행).
 import { Icon } from "astro-icon/components";
 
 export interface Props {
@@ -39,8 +39,8 @@ const { fileName = "윤창식_Resume" } = Astro.props;
       const btn = e.target?.closest?.("#pdf-download-btn");
       if (!btn) return;
 
-      // 클릭 시점의 버튼에서 페이지별 파일명을 읽음 (About/Portfolio 공용)
-      // 폴백 문자열은 Props 기본값·e2e의 RESUME_FILE_NAME과 동기화 유지
+      // 클릭 시점의 버튼에서 인쇄 파일명을 읽는다.
+      // 폴백 문자열은 Props 기본값 및 PDF E2E 기대값과 동기화한다.
       // (변경 시 세 곳 함께 업데이트. data-file-name은 Props 기본값 덕에
       //  항상 렌더링되므로 폴백은 안전망일 뿐)
       const fileName = btn.dataset.fileName || "윤창식_Resume";
