@@ -6,7 +6,7 @@
  * E2E는 CI 시간의 대부분을 차지하는데, 글 한 편만 추가하는 PR에는 대부분이
  * 무관하다. 그렇다고 "콘텐츠만 바뀌면 스킵"은 안전하지 않다 — 여러 스펙이
  * 실제 글을 슬러그로 고정 참조하고(fixtures/test-posts.ts, presentation-mode의
- * 번역글 2편), /about·/portfolio는 contents/pages/ 안에 있다.
+ * 번역글 2편), /about은 contents/pages/ 안에 있다.
  *
  * 그래서 트리거를 "번역글이냐"가 아니라 "E2E가 핀으로 걸어둔 콘텐츠를
  * 건드렸느냐"로 잡는다. 핀 목록은 손으로 관리하지 않고 e2e/의 문자열
@@ -139,7 +139,7 @@ function buildPostUrlMap() {
 }
 
 /**
- * /about, /portfolio 같은 단일 페이지의 URL → 파일 맵.
+ * /about 같은 단일 페이지의 URL → 파일 맵.
  *
  * basename이 아니라 PAGES_DIR 기준 상대 경로를 키로 쓴다 — walk가 재귀라
  * 하위 디렉터리의 동명 파일이 서로를 덮어쓰면 핀이 엉뚱한 파일을 가리킨다.

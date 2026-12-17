@@ -13,16 +13,7 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { SITE } from "./src/config";
-
-// 사이트맵에서 제외할 페이지. /portfolio와 /resume은 noindex이고, /projects는
-// SITE.showProjects가 꺼지면 404로 리다이렉트된다.
-const EXCLUDED_FROM_SITEMAP = new Set(
-  [
-    `${SITE.website}/portfolio`,
-    `${SITE.website}/resume`,
-    ...(SITE.showProjects ? [] : [`${SITE.website}/projects`]),
-  ].map(url => url.replace(/\/+$/, ""))
-);
+import { createProjectsSitemapFilter } from "./src/utils/projectsSitemapFilter.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -50,10 +41,8 @@ export default defineConfig({
       },
     }),
     sitemap({
-      // endsWith로 걸러내면 /tags/portfolio 같은 태그 페이지까지 같이
-      // 빠진다(실제로 빠져 있었다). 제외 대상은 정확히 그 URL 하나뿐이므로
-      // 후행 슬래시만 정규화해 완전 일치로 판정한다.
-      filter: page => !EXCLUDED_FROM_SITEMAP.has(page.replace(/\/+$/, "")),
+      // 비활성 /projects만 제외하고, 이름이 같은 다른 경로는 유지한다.
+      filter: createProjectsSitemapFilter(SITE),
     }),
   ],
   markdown: {

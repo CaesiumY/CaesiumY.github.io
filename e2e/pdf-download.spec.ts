@@ -16,9 +16,9 @@ const PDF_BUTTON = "#pdf-download-btn";
 const THEME_BUTTON = "#theme-btn";
 // 아래 기대값은 의도적인 하드코딩(회귀 가드): 소스의 prop 값이 바뀌면
 // 이 테스트가 깨져서 변경을 인지하도록 한다. 변경 시 함께 업데이트할 것.
-// - RESUME_FILE_NAME: PdfDownloadButton.astro의 기본 fileName prop
+// - ABOUT_PDF_FILE_NAME: PdfDownloadButton.astro의 기본 fileName prop
 //   (about 페이지는 ProfilePageLayout에 pdfFileName 없이 사용)
-const RESUME_FILE_NAME = "윤창식_Resume";
+const ABOUT_PDF_FILE_NAME = "윤창식_About";
 
 /**
  * window.print를 기록용 스텁으로 교체.
@@ -107,7 +107,7 @@ test.describe("PDF 다운로드 버튼 - 기본 동작", () => {
     const calls = await getPrintCalls(page);
     expect(calls).toHaveLength(1);
     expect(calls[0].dataThemeAtPrint).toBe("light");
-    expect(calls[0].titleAtPrint).toBe(RESUME_FILE_NAME);
+    expect(calls[0].titleAtPrint).toBe(ABOUT_PDF_FILE_NAME);
 
     // afterprint가 동기 디스패치되므로 클릭 직후 이미 복구 완료 상태
     await expect(page).toHaveTitle(originalTitle);
@@ -142,7 +142,7 @@ test.describe("PDF 다운로드 버튼 - 기본 동작", () => {
 
     const calls = await getPrintCalls(page);
     expect(calls).toHaveLength(2);
-    expect(calls.every(call => call.titleAtPrint === RESUME_FILE_NAME)).toBe(
+    expect(calls.every(call => call.titleAtPrint === ABOUT_PDF_FILE_NAME)).toBe(
       true
     );
     await expect(page).toHaveTitle(originalTitle);
@@ -220,7 +220,7 @@ test.describe("PDF 다운로드 버튼 - View Transitions 재방문 (버그 리�
 
     const calls = await getPrintCalls(page);
     expect(calls).toHaveLength(1);
-    expect(calls[0].titleAtPrint).toBe(RESUME_FILE_NAME);
+    expect(calls[0].titleAtPrint).toBe(ABOUT_PDF_FILE_NAME);
     expect(calls[0].dataThemeAtPrint).toBe("light");
   });
 
