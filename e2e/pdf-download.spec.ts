@@ -18,7 +18,7 @@ const THEME_BUTTON = "#theme-btn";
 // 이 테스트가 깨져서 변경을 인지하도록 한다. 변경 시 함께 업데이트할 것.
 // - ABOUT_PDF_FILE_NAME: PdfDownloadButton.astro의 기본 fileName prop
 //   (about 페이지는 ProfilePageLayout에 pdfFileName 없이 사용)
-const ABOUT_PDF_FILE_NAME = "윤창식_Resume";
+const ABOUT_PDF_FILE_NAME = "윤창식_강사프로필";
 
 /**
  * window.print를 기록용 스텁으로 교체.
