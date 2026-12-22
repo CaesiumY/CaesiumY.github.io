@@ -79,7 +79,7 @@ Claude Code는 모노레포와 분리된 저장소에 있지만, 여기도 부�
 
 일반적인 변경은 엔지니어의 노트북(또는 Slack의 Claude 세션)에서 출발해 여러 겹의 코드 리뷰를 거칩니다.
 
-<!-- 원본 이미지: https://claude.dev/blog/solving-code-review-at-anthropic/ (한국어로 다시 그림) -->
+<!-- 원본 이미지: https://claude.dev/blog/solving-code-review-at-anthropic/ (한국어로 다시 그림: https://github.com/CaesiumY/CaesiumY.github.io/pull/257) -->
 
 ![작성자의 컴퓨터에서 사용자까지, Claude Code의 일반적인 변경 흐름](./01-life-of-a-change.png)
 
@@ -87,7 +87,7 @@ Claude Code는 모노레포와 분리된 저장소에 있지만, 여기도 부�
 
 ## 계층별로 살펴보기
 
-<!-- 원본 이미지: https://claude.dev/blog/solving-code-review-at-anthropic/ (한국어로 다시 그림) -->
+<!-- 원본 이미지: https://claude.dev/blog/solving-code-review-at-anthropic/ (한국어로 다시 그림: https://github.com/CaesiumY/CaesiumY.github.io/pull/257) -->
 
 ![여섯 겹의 검사와 그 아래를 받치는 롤백](./02-layers-of-checks.png)
 
@@ -164,7 +164,7 @@ Claude Code를 만든 Boris Cherny는 좋은 결과를 얻으려면 Claude에게
 
 **이제 인시던트는 모두 평가 항목이 됩니다.** 팀은 인시던트를 일으킨 과거 PR을 후속 수정(fix-forward), 되돌림 기록과 함께 모았습니다. 해당 코드를 아는 엔지니어가 각 버그의 내용과 위치를 확인했습니다. 이렇게 만든 평가 세트를 대상으로 매일 리뷰어를 돌립니다.
 
-<!-- 원본 이미지: https://claude.dev/blog/solving-code-review-at-anthropic/ (한국어로 다시 그림) -->
+<!-- 원본 이미지: https://claude.dev/blog/solving-code-review-at-anthropic/ (한국어로 다시 그림: https://github.com/CaesiumY/CaesiumY.github.io/pull/257) -->
 
 ![과거의 인시던트와 되돌림으로 평가 세트를 만들어 매일 실행하는 흐름](./03-incident-eval-loop.png)
 
@@ -187,7 +187,7 @@ Claude Code를 만든 Boris Cherny는 좋은 결과를 얻으려면 Claude에게
 
 리뷰 에이전트는 매일 밤 기존 코드도 훑어서 오래된 버그가 다른 곳에서 터지기 전에 잡도록 돕습니다.
 
-<!-- 원본 이미지: https://claude.dev/blog/solving-code-review-at-anthropic/ (한국어로 다시 그림) -->
+<!-- 원본 이미지: https://claude.dev/blog/solving-code-review-at-anthropic/ (한국어로 다시 그림: https://github.com/CaesiumY/CaesiumY.github.io/pull/257) -->
 
 ![리뷰 수렴 방식을 개선하기 전과 후의 내부 풀 리퀘스트 비교](./04-review-convergence.png)
 
@@ -209,7 +209,7 @@ Claude Code를 만든 Boris Cherny는 좋은 결과를 얻으려면 Claude에게
 
 이를 위해 따로 정해 둔 공식 절차는 없습니다. 저희 팀에는 Claude Code 전체의 멘탈 모델을 머릿속에 담고 있는 사람이 없고, 그럴 필요도 없다고 생각합니다. 코드베이스의 어떤 부분을 이해하고 싶으면 Claude에게 딱 그 부분의 설명 문서를 써 달라고 요청합니다. 몇 분이면 되고, 지금 코드 상태가 그대로 반영됩니다.
 
-<!-- 원본 이미지: https://claude.dev/media/d4fafcbf3d2137bc64eb7f0707ba91809ff1ed4d098785e36d7422b3b07f6c40.png (한국어로 다시 그림) -->
+<!-- 원본 이미지: https://claude.dev/media/d4fafcbf3d2137bc64eb7f0707ba91809ff1ed4d098785e36d7422b3b07f6c40.png (한국어로 다시 그림: https://github.com/CaesiumY/CaesiumY.github.io/pull/257) -->
 
 !["읽기를 대부분 기계가 맡는다면 사람은 코드를 어떻게 익힐까?"라는 제목의 다이어그램입니다. 위쪽의 격자는 코드베이스를 나타내며, 이해하고 싶은 부분인 관리형 설정(managed settings)을 나타내는 칸 몇 개가 강조되어 있습니다. 누구도 코드베이스의 전체 멘탈 모델을 머릿속에 담고 있지 않습니다. "Claude에게 딱 그 부분 물어보기"라고 적힌 화살표는 "Claude Code는 관리형 설정을 어떻게 가져오나요?"라는 예시 질문과 함께 두 가지 결과로 이어집니다. 하나는 Claude가 설명 문서를 작성하는 것으로, 몇 분이면 되고 지금 코드를 그대로 반영합니다. 다른 하나는 일부 팀원이 쓰는 방식으로, Claude에게 작은 아티팩트(artifact)를 만들게 합니다. 이 아티팩트는 그 부분의 코드를 시각화해 본인이 배우기 좋아하는 방식으로 가르쳐 줍니다. 아래쪽에는 "사소한 diff를 한 줄씩 읽기"라는 라벨과 함께, 한 줄짜리 문구 변경은 거의 아무것도 가르쳐 주지 않지만 곧 바꾸려는 모듈의 설명 문서는 많은 것을 가르쳐 준다는 내용이 있습니다.](./05-ask-for-explainer.png)
 
