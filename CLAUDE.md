@@ -45,4 +45,4 @@ GitHub Issues(`CaesiumY/CaesiumY.github.io`)를 `gh` CLI로 다룹니다. See `d
 
 ### Domain docs
 
-Single-context — 루트 `CONTEXT.md`(필요해질 때 생성) + `docs/adr/`. See `docs/agents/domain.md`.
+Single-context — 루트 `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
