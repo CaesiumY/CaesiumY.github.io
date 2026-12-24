@@ -940,6 +940,28 @@ samples 심링크: `.claude/skills/translate-writer/data/samples/18-linear-ci-bo
 
 ---
 
+### 2026-12-23 04:46
+
+- **원문**: How the Claude Code team does code review (https://claude.dev/blog/solving-code-review-at-anthropic/)
+- **번역 제목**: [번역] Claude Code 팀은 코드 리뷰를 어떻게 할까
+- **유형**: 승인 (GATE 3)
+- **점수**: Verifier 9.0 (PASS), Reviewer 3차 7.6 (기준 8 미달). 이후 사용자 선택으로 Important 17건을 반영했고 재채점하지 않음. 사용자 체감 점수는 없어 calibration 괴리는 계산하지 않음
+- **추출된 스타일 규칙**:
+  - reviewer 반복 지적: 영어 구문 직역(every review loads it, make out of date, as it is today, which is how, as well as), 무생물 주어, 기업 블로그에서 "팀은"과 "저희는" 화자 혼용
+  - 델타 검증에서 걸린 것: 원문에 없는 단어 추가("동료의 답을"), 화자를 통일하다가 our team 주어 삭제
+  - 충실도 수정: "a line" 범위 유지(파일 전체 아님), "resolved by hand"에 "충돌"을, "a count"에 "지적"을 넣지 않음
+  - 이미지: claude.dev/media는 cross-origin-resource-policy: same-origin이라 핫링크가 깨져 도식 5장을 새 디자인의 한국어 도식으로 다시 그림
+- **style-guide.md 업데이트**: 화자 혼용, 구문 직역과 무생물 주어, 범위와 보충어, polish 함정, 번역 안내 문장, 이미지 핫링크 확인 규칙 추가 (백업: style-history/style-guide-20261223-044640.md)
+- **용어집 업데이트**: 없음 (제안만 보고)
+
+**승인된 번역 저장**:
+
+저장 경로: `.agents/skills/translate-writer/data/approved-posts/19-solving-code-review-at-anthropic.md`
+
+심링크 경로: `.agents/skills/translate-writer/data/samples/19-solving-code-review-at-anthropic.md`
+
+---
+
 ## 자주 등장하는 피드백 패턴
 
 | 피드백 유형 | 빈도 | 적용된 규칙 |
@@ -968,6 +990,7 @@ samples 심링크: `.claude/skills/translate-writer/data/samples/18-linear-ci-bo
 | 연결어미 뒤 습관적 쉼표 | 신규 | "반드시 피해야 할 표현" 표에 추가 |
 | 번역 안내 허락 문구 | 신규 | "필수 요소"에서 기본 구조 제외 명시 |
 | 번역자 설명 구분·반복 소제목 h4 목차 폭증·stage/step 오역 (장문 플레이북) | 신규 | "장문 플레이북·가이드형 번역", "반복 소제목과 장문 번역 방식", "(옮긴이: ...)" 규칙 신설 |
+| 영어 구문 직역, 무생물 주어, 화자 혼용, 원문에 없는 보충어 (코드 리뷰 번역) | 신규 | "영어 구문 직역과 무생물 주어", "범위와 보충어" 신설, 저자 voice 규칙 보강 |
 
 ---
 
@@ -991,6 +1014,7 @@ samples 심링크: `.claude/skills/translate-writer/data/samples/18-linear-ci-bo
 | 2026-08-22 | Maximizing the value of your Claude Code sessions | [번역] Claude Code 세션의 가치를 극대화하는 방법 | R 8.0 / V 8.5 (R2) |
 | 2026-10-03 | AI coding has made CI a bottleneck, so we reworked ours to keep up | [번역] AI 코딩이 병목으로 만든 CI를 속도에 맞춰 다시 설계했습니다 | R 8.2 / V 8.3 (R3) |
 | 2026-10-11 | The AI-Native SDLC playbook | [번역] AI 네이티브 SDLC(소프트웨어 개발 생명주기) 플레이북 | 미기록 (PR #189 발행) |
+| 2026-12-23 | How the Claude Code team does code review | [번역] Claude Code 팀은 코드 리뷰를 어떻게 할까 | R 7.6 (R3, 반영 후 재채점 없음) / V 9.0 |
 
 ---
 
@@ -1051,4 +1075,4 @@ samples 심링크: `.claude/skills/translate-writer/data/samples/18-linear-ci-bo
 
 ---
 
-✅ **마지막 업데이트**: 2026-10-11 KST
+✅ **마지막 업데이트**: 2026-12-23 KST
