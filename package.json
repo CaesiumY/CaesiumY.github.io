@@ -64,9 +64,10 @@
     "typescript-eslint": "^8.74.0"
   },
   "pnpm": {
-    "//overrides": "@tailwindcss/typography pins postcss-selector-parser to exactly 6.0.10 (GHSA-rj75-hqrm-r3gf, fixed in 6.1.5), even in its latest release 0.5.20. Remove once typography declares >=6.1.5.",
+    "//overrides": "@tailwindcss/typography pins postcss-selector-parser to exactly 6.0.10 (GHSA-rj75-hqrm-r3gf, fixed in 6.1.5), even in its latest release 0.5.20. Remove once typography declares >=6.1.5. css-select 6 (via astro>svgo) asks for domutils ^3, which has no patched release (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr, fixed in 4.1.0). Remove once svgo moves to css-select >=7. svgo always passes css-select its own complete adapter (lib/svgo/css-select-adapter.js), so domutils is only imported and the domhandler 5/6 mix never reaches its functions.",
     "overrides": {
-      "@tailwindcss/typography>postcss-selector-parser": "^6.1.5"
+      "@tailwindcss/typography>postcss-selector-parser": "^6.1.5",
+      "css-select>domutils": "^4.1.0"
     },
     "auditConfig": {
       "//ignoreGhsas": "GHSA-ch52-4w7c-c8xp (http-cache-semantics max-stale): no fixed release yet. 4.3.0 only fixes the separate Vary CVE; the advisory range (<=4.2.0) is stale, so audit passing without this entry does not mean it is fixed. Astro uses it only in assets/build/remote.js to cache remote images during the static build; the site serves no HTTP responses through it. Remove this entry once a release with the max-stale fix ships or astro drops the dependency. Tracked in #215.",
