@@ -92,3 +92,44 @@ test("CLI checks translation posts and skips underscore files", () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("does not let one comment cover a second image on the same line", () => {
+  assert.deepEqual(
+    check(REDRAWN, "", "![하나](./a.png) ![둘](./b.png)").map(item => item.src),
+    ["./b.png"]
+  );
+});
+
+test("treats angle-bracket and protocol-relative remote URLs as hotlinks", () => {
+  assert.deepEqual(
+    check(
+      "![a](<https://example.com/a.png>)",
+      "![b](//example.com/b.png)",
+      "![c][remote]",
+      "",
+      "[remote]: <https://example.com/c.png>"
+    ),
+    []
+  );
+});
+
+test("reports local images written with reference definitions", () => {
+  assert.deepEqual(
+    check(
+      "![전체][Figure]",
+      "",
+      "![접힌][]",
+      "",
+      "![단축]",
+      "",
+      "[figure]: ./a.png",
+      "[접힌]: <./b c.png>",
+      '[단축]: ./d.png "제목"'
+    ).map(item => item.src),
+    ["./a.png", "./b c.png", "./d.png"]
+  );
+});
+
+test("reports a local image whose alt text contains brackets", () => {
+  assert.deepEqual(lines(check("![표 [1] 요약](./a.png)")), [1]);
+});

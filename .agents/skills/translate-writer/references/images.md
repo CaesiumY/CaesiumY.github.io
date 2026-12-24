@@ -35,4 +35,6 @@
 ## 5. 글에 넣기
 
 글과 같은 폴더에 저장해 `./name.png`로 참조하고, 이미지 위에 `AGENTS.md`의 출처 주석을 씁니다.
-PR URL은 PR을 만든 직후에 채웁니다. `node scripts/check-translation-image-attribution.mjs`가 exit 0이어야 합니다.
+`<!-- 직접 만든 그림 -->`은 직접 그린 그림에만 씁니다. 원본을 다시 그린 도표에는 원본 URL 주석을 씁니다.
+PR을 만든 직후 주석의 PR URL을 채워 커밋하고 push합니다. 채우기 전에 게이트가 실패하는 것은 정상입니다.
+채운 뒤에는 `node scripts/check-translation-image-attribution.mjs`가 exit 0이어야 합니다.

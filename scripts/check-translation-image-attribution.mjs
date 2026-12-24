@@ -16,15 +16,18 @@ import { fileURLToPath } from "node:url";
 const REDRAWN =
   /^<!-- 원본 이미지: https?:\/\/\S+ \(한국어로 다시 그림: https:\/\/github\.com\/CaesiumY\/CaesiumY\.github\.io\/pull\/\d+\) -->$/;
 const SELF_MADE = "<!-- 직접 만든 그림 -->";
-const LOCAL_IMAGE = /!\[[^\]]*\]\((?!https?:\/\/)<?([^)\s>]+)/;
+// 인라인(![a](x)), 참조(![a][id], ![a][]), 단축(![a]) 표기. alt 의 대괄호는 한 겹까지 허용.
+const IMAGE =
+  /!\[((?:[^[\]]|\[[^\]]*\])*)\](?:\(\s*(?:<([^>]*)>|([^)\s]+))|\[([^\]]*)\])?/g;
+const DEFINITION = /^ {0,3}\[([^\]^][^\]]*)\]:\s*(?:<([^>]*)>|(\S+))/;
+const REMOTE = /^(?:https?:)?\/\//i;
 
-export function findUnattributedImages(markdown) {
-  const lines = markdown.split(/\r?\n/);
-  const found = [];
+const normalizeLabel = label => label.trim().replace(/\s+/g, " ").toLowerCase();
+
+// 펜스 코드 블록 안의 줄은 빈 줄로 바꿔 줄 번호를 지킨다.
+function withoutFences(lines) {
   let fence = null;
-
-  for (let index = 0; index < lines.length; index++) {
-    const line = lines[index];
+  return lines.map(line => {
     if (fence) {
       const closing = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
       if (
@@ -33,26 +36,49 @@ export function findUnattributedImages(markdown) {
       ) {
         fence = null;
       }
-      continue;
+      return "";
     }
 
     const opening = line.match(/^ {0,3}(`{3,}|~{3,})/);
-    if (opening) {
-      fence = { character: opening[1][0], length: opening[1].length };
-      continue;
-    }
+    if (!opening) return line;
+    fence = { character: opening[1][0], length: opening[1].length };
+    return "";
+  });
+}
 
-    const image = line.replace(/(`+)[\s\S]*?\1/g, "").match(LOCAL_IMAGE);
-    if (!image) continue;
+export function findUnattributedImages(markdown) {
+  const lines = markdown.split(/\r?\n/);
+  const prose = withoutFences(lines);
+  const definitions = new Map();
+  for (const line of prose) {
+    const match = line.match(DEFINITION);
+    if (match) {
+      definitions.set(normalizeLabel(match[1]), match[2] ?? match[3]);
+    }
+  }
+
+  const found = [];
+  prose.forEach((line, index) => {
+    const locals = [];
+    for (const match of line.replace(/(`+)[\s\S]*?\1/g, "").matchAll(IMAGE)) {
+      const [, alt, angled, plain, label] = match;
+      const src =
+        angled ?? plain ?? definitions.get(normalizeLabel(label || alt));
+      if (src !== undefined && !REMOTE.test(src)) locals.push(src);
+    }
+    if (locals.length === 0) return;
 
     let above = index - 1;
     while (above >= 0 && lines[above].trim() === "") above--;
     const comment = lines[above]?.trim() ?? "";
-    const separated = index - above > 1;
+    const attributed =
+      index - above > 1 && (REDRAWN.test(comment) || comment === SELF_MADE);
 
-    if (separated && (REDRAWN.test(comment) || comment === SELF_MADE)) continue;
-    found.push({ line: index + 1, src: image[1] });
-  }
+    // 주석 하나는 그림 하나만 덮는다. 같은 줄의 두 번째 그림부터는 줄을 나눠야 한다.
+    for (const src of locals.slice(attributed ? 1 : 0)) {
+      found.push({ line: index + 1, src });
+    }
+  });
 
   return found;
 }
