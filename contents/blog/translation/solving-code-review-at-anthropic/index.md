@@ -1,11 +1,11 @@
 ---
 title: "[번역] Claude Code 팀은 코드 리뷰를 어떻게 할까"
 description: "Claude Code 팀의 코드 리뷰 방식을 소개한 글을 한글로 번역했습니다. 여러 겹의 자동 검사, 위험도별 사람 승인, 머지 큐와 롤백, 인시던트 기반 평가로 되돌림을 늘리지 않으면서 사람의 리뷰 시간을 줄이는 방법을 다룹니다."
-pubDatetime: 2026-12-22T19:16:02Z
-modDatetime: 2026-12-22T19:16:02Z
+pubDatetime: 2026-12-24T05:15:52Z
+modDatetime: 2026-12-24T05:15:52Z
 tags: ["translation", "claude-code", "code-review", "ai-agent", "anthropic"]
 featured: false
-draft: true
+draft: false
 series: "Claude 공식 블로그 번역"
 ---
 
