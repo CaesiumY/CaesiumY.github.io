@@ -34,6 +34,7 @@
  *   - 숫자 토큰 다중집합 불일치 — 부호 · % · 단위 · 한국어 수량 접미 포함(아래 참조)
  *   - 슬래시 커맨드(/clear 등) · 환경변수(대문자_언더스코어) 토큰 다중집합 불일치
  *   - details · summary 태그 수 불일치
+ *   - `**작성자**:` / `**저자**:` 줄 변경(본문이라 frontmatter 검사에 안 걸리는 이름 목록)
  *   - after에만 있는 HTML 주석 블록
  *   - 미종결 HTML 주석 — `<!--` 뒤에 `-->` 가 없음(라인 번호 보고, 인라인 코드 제외)
  *   - frontmatter 닫는 --- 뒤 빈 줄 없음
@@ -160,6 +161,7 @@ function parseDocument(raw) {
     unterminatedCommentLine:
       unterminatedAt === null ? null : fileLineAt(unterminatedAt),
     headings: collectHeadings(proseLines),
+    authorLines: proseLines.filter(line => AUTHOR_LINE_RE.test(line)),
     images: collectImages(prose),
     inlineCode: multiset(collectInlineCode(prose)),
     links: multiset(collectLinks(prose)),
@@ -169,6 +171,8 @@ function parseDocument(raw) {
     ...collectProseTokens(prose),
   };
 }
+
+const AUTHOR_LINE_RE = /^\*\*(작성자|저자)\*\*\s*[:：]/;
 
 // "key: value" 1단계만 읽는다. 들여쓴 연속 줄(YAML 리스트 등)은 직전 키의 값에
 // 이어 붙여 값 변경 감지에만 쓴다 — 완전한 YAML 파서는 필요 없다.
@@ -670,6 +674,7 @@ function compare(before, after) {
 
   // 구조
   check("헤딩 순서·텍스트", diffSequence(before.headings, after.headings));
+  check("작성자 줄", diffSequence(before.authorLines, after.authorLines));
   check(
     "이미지 경로",
     diffSequence(
@@ -951,6 +956,16 @@ const FIXTURE_FOOTNOTE = fixture(
   "[역주2]: 3.5 버전에서 추가됨",
   "[guide]: ./docs/guide.md",
   "[ref]: https://a.example/x"
+);
+
+// 작성자 줄은 본문이라 frontmatter 키 검사에 안 걸린다. 수정 라운드가 공저자를 지운 사례가 있다.
+const FIXTURE_AUTHOR = fixture(
+  "작성자 줄",
+  "# 제목",
+  "",
+  "**작성자**: Kim One, Lee Two, Park Three",
+  "",
+  "본문 문장입니다."
 );
 
 const SELF_TEST_CASES = [
@@ -1255,6 +1270,25 @@ const SELF_TEST_CASES = [
       warnings: [],
       details: [["숫자 토큰", "before에만 '3.5'×1, after에만 '3.6'×1"]],
     },
+  },
+  {
+    id: "z",
+    name: "공저자 두 명 탈락",
+    before: FIXTURE_AUTHOR,
+    after: FIXTURE_AUTHOR.replace(", Lee Two, Park Three", ""),
+    expect: {
+      pass: false,
+      errors: ["작성자 줄"],
+      warnings: [],
+      details: [["작성자 줄", "Park Three"]],
+    },
+  },
+  {
+    id: "za",
+    name: "작성자 줄은 두고 본문만 윤문",
+    before: FIXTURE_AUTHOR,
+    after: FIXTURE_AUTHOR.replace("본문 문장입니다.", "본문 문장이에요."),
+    expect: { pass: true, errors: [], warnings: [] },
   },
 ];
 

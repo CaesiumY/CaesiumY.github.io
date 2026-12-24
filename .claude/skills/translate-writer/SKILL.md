@@ -14,6 +14,7 @@ allowed-tools: [Read, Write, Edit, Bash, Glob, TodoWrite, Task, AskUserQuestion,
   → 오케스트레이터(메인 루프): 인자 파싱·점수 판정·게이트·Edit 적용·보고 전담 — 직접 번역/채점 금지
   → Phase 0: 스타일 가이드 확인 (없으면 translation-style-analyzer 호출)
   → Phase 1: 번역 (content-translator, 스타일 가이드 + 용어집 참조)
+  → Phase 1.5: 그림 처리 (원문에 그림이 있을 때)
   → Phase 2: 이중 검증 (Task 병렬, 최대 3회 반복)
       ├─ translation-reviewer (한국어 품질, 28개 패턴)
       └─ translation-verifier (원문 충실도, T1~T10)
@@ -24,6 +25,7 @@ allowed-tools: [Read, Write, Edit, Bash, Glob, TodoWrite, Task, AskUserQuestion,
   → Phase 4: ✋ GATE 2 — 사용자 최종 결정
       ✅ 승인 → Phase 5 | 📝 수정 → Phase 1 | 🔧 다듬기 → Phase 3 | ❌ 거절 → 종료
   → Phase 5: 저장 및 학습 (translation-learner)
+  → Phase 6: 확정본 저장 (PR 리뷰 반영 뒤)
 ```
 
 ---
@@ -127,6 +129,12 @@ Task 도구로 호출:
 
 3. **감지 실패 시**
    - 시리즈 필드 생략 (기존 동작 유지)
+
+#### Phase 1.5: 그림 처리
+
+원문에 그림(이미지, 도표, inline SVG)이 하나라도 있으면 `.claude/skills/translate-writer/references/images.md`를 읽고 따릅니다. 없으면 건너뜁니다. 그림 작업은 메인 루프가 직접 합니다.
+
+완료 기준: 원문의 모든 그림이 핫링크 또는 사용자가 승인한 한글판으로 정해졌습니다.
 
 #### Phase 2: 이중 검증 (reviewer + verifier 병렬)
 
@@ -266,18 +274,26 @@ AskUserQuestion으로 사용자에게 질문:
 
 승인된 경우:
 1. `contents/blog/translation/[slug]/index.md` 저장
-2. `approved-posts/`에 백업 저장
-3. `samples/`에 심링크 추가 (`ln -s ../approved-posts/<파일명> .`) — style-analyzer가 승인된 스타일을 학습
-   - **Windows에서 `ln -s`가 복사본을 만들거나 실패하면**: `git update-index --add --cacheinfo 120000,$(echo -n "../approved-posts/<파일명>" | git hash-object -w --stdin),.claude/skills/translate-writer/data/samples/<파일명>` 으로 git 심링크를 직접 등록하고, `git ls-files -s`로 mode가 120000인지 검증
-4. style-guide.md 업데이트 (승인 패턴 강화)
-5. feedback-log.md 기록
-6. 새 용어 발견 시 용어집 업데이트 제안
-7. `.agents/skills/translate-writer/data/`에도 같은 변경을 반영 (Codex용 미러) — `git add` 후 `node scripts/check-skill-data-mirror.mjs`로 확인. 어긋나면 머지 게이트가 실패합니다
+2. style-guide.md 업데이트 (승인 패턴 강화)
+3. feedback-log.md 기록
+4. 새 용어 발견 시 용어집 업데이트 제안
+5. `.agents/skills/translate-writer/data/`에도 같은 변경을 반영 (Codex용 미러) — `git add` 후 `node scripts/check-skill-data-mirror.mjs`로 확인. 어긋나면 머지 게이트가 실패합니다
 
 거절된 경우:
 1. 거절 이유 파악
 2. feedback-log.md 기록
 3. 필요시 style-guide.md에 "피해야 할 패턴" 추가
+
+#### Phase 6: 확정본 저장
+
+PR 리뷰 반영이 끝나 머지하기 직전에 한 번만 실행합니다. PR 없이 끝내는 작업이면 Phase 5에 이어서 실행합니다. PR을 만들 때 본문에 "머지 전: 확정본 저장" 항목을 남깁니다. 리뷰 중에 저장하면 글이 바뀔 때마다 사본을 다시 맞춰야 합니다.
+
+`translation-learner`에 "확정본 저장"을 요청합니다.
+
+1. 확정된 글을 `approved-posts/`에 저장
+2. `samples/`에 심링크 추가 (`ln -s ../approved-posts/<파일명> .`) — style-analyzer가 승인된 스타일을 학습
+   - **Windows에서 `ln -s`가 복사본을 만들거나 실패하면**: `git update-index --add --cacheinfo 120000,$(echo -n "../approved-posts/<파일명>" | git hash-object -w --stdin),.claude/skills/translate-writer/data/samples/<파일명>` 으로 git 심링크를 직접 등록하고, `git ls-files -s`로 mode가 120000인지 검증
+3. `.agents/skills/translate-writer/data/`에도 반영하고 `git add` 후 `node scripts/check-skill-data-mirror.mjs`로 확인
 
 ---
 

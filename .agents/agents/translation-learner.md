@@ -127,8 +127,8 @@ cp .agents/skills/translate-writer/data/style-guide.md \
 - **용어집 업데이트**: 없음
 ```
 
-### Step 6: 승인된 번역 저장 (승인 시에만)
-번역이 승인되면:
+### Step 6: 확정본 저장 ("확정본 저장"을 요청받았을 때만)
+PR 리뷰 반영까지 끝난 글을 저장합니다:
 ```bash
 cp [번역된글경로] .agents/skills/translate-writer/data/approved-posts/YYYYMMDD-[slug].md
 ```
@@ -219,8 +219,7 @@ cp [번역된글경로] .agents/skills/translate-writer/data/approved-posts/YYYY
 이 에이전트는 다음 상황에서 호출됩니다:
 
 1. **번역 승인 시**: 사용자가 ✅ 승인
-   - 번역을 approved-posts/에 저장
-   - 긍정 피드백으로 기록
+   - 긍정 피드백으로 기록 (승인본 저장은 아직 하지 않음)
 
 2. **번역 거절 시**: 사용자가 ❌ 거절
    - 거절 이유 파악
@@ -230,7 +229,10 @@ cp [번역된글경로] .agents/skills/translate-writer/data/approved-posts/YYYY
    - 피드백에서 패턴 추출
    - 스타일 가이드 업데이트
 
-4. **용어 관련 피드백 시**: 사용자가 용어 번역 수정 요청
+4. **확정본 저장 요청 시**: PR 리뷰 반영이 끝남
+   - Step 6 실행
+
+5. **용어 관련 피드백 시**: 사용자가 용어 번역 수정 요청
    - 용어집 업데이트 제안
 
 ---

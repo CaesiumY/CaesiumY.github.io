@@ -51,6 +51,12 @@ Codex에서는 `.agents/agents/*.md`의 역할 프롬프트를 참고해 기본 
 
 번역 글은 기본적으로 `contents/blog/translation/[slug]/index.md`에 저장할 초안으로 작성합니다.
 
+### Phase 1.5: 그림 처리
+
+원문에 그림(이미지, 도표, inline SVG)이 하나라도 있으면 `.agents/skills/translate-writer/references/images.md`를 읽고 따릅니다. 없으면 건너뜁니다.
+
+완료 기준: 원문의 모든 그림이 핫링크 또는 사용자가 승인한 한글판으로 정해졌습니다.
+
 ### Phase 2: 이중 검증
 
 같은 번역본에 대해 두 기준을 독립적으로 적용합니다.
@@ -100,12 +106,18 @@ Codex에서는 `.agents/agents/*.md`의 역할 프롬프트를 참고해 기본 
 승인된 경우:
 
 1. 번역문을 `contents/blog/translation/[slug]/index.md`에 `draft: true`로 저장합니다.
-2. 승인본을 `.agents/skills/translate-writer/data/approved-posts/`에 백업합니다.
-3. 필요하면 `.agents/skills/translate-writer/data/samples/`에 샘플을 추가합니다. samples/의 파일은 approved-posts/를 가리키는 git 심링크입니다 — Windows에서 `ln -s`가 복사본을 만들거나 실패하면 `git update-index --add --cacheinfo 120000,...`으로 심링크를 직접 등록하고 `git ls-files -s`로 mode 120000을 검증합니다.
-4. `translation-learner` 역할 프롬프트 기준으로 피드백 로그를 갱신합니다.
-5. 스타일 가이드 변경 전에는 `.agents/skills/translate-writer/data/style-history/`에 백업합니다.
-6. 새 용어가 있으면 용어집 업데이트를 제안하거나 반영합니다.
-7. `data/` 아래에 쓴 변경을 `.claude/skills/translate-writer/data/`에도 똑같이 반영합니다(Claude Code용 미러). `git add` 후 `node scripts/check-skill-data-mirror.mjs`로 확인하며, 어긋나면 머지 게이트가 실패합니다.
+2. `translation-learner` 역할 프롬프트 기준으로 피드백 로그를 갱신합니다.
+3. 스타일 가이드 변경 전에는 `.agents/skills/translate-writer/data/style-history/`에 백업합니다.
+4. 새 용어가 있으면 용어집 업데이트를 제안하거나 반영합니다.
+5. `data/` 아래에 쓴 변경을 `.claude/skills/translate-writer/data/`에도 똑같이 반영합니다(Claude Code용 미러). `git add` 후 `node scripts/check-skill-data-mirror.mjs`로 확인하며, 어긋나면 머지 게이트가 실패합니다.
+
+### Phase 6: 확정본 저장
+
+PR 리뷰 반영이 끝나 머지하기 직전에 한 번만 실행합니다. PR 없이 끝내는 작업이면 Phase 5에 이어서 실행합니다. PR을 만들 때 본문에 "머지 전: 확정본 저장" 항목을 남깁니다. 리뷰 중에 저장하면 글이 바뀔 때마다 사본을 다시 맞춰야 합니다.
+
+1. 확정된 글을 `.agents/skills/translate-writer/data/approved-posts/`에 저장합니다.
+2. 필요하면 `.agents/skills/translate-writer/data/samples/`에 샘플을 추가합니다. samples/의 파일은 approved-posts/를 가리키는 git 심링크입니다 — Windows에서 `ln -s`가 복사본을 만들거나 실패하면 `git update-index --add --cacheinfo 120000,...`으로 심링크를 직접 등록하고 `git ls-files -s`로 mode 120000을 검증합니다.
+3. `.claude/skills/translate-writer/data/`에도 반영하고 `git add` 후 `node scripts/check-skill-data-mirror.mjs`로 확인합니다.
 
 ## 완료 기준
 

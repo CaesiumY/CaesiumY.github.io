@@ -70,6 +70,9 @@ jobs:
       - name: "🖼️ Check post image accessibility"
         run: node scripts/check-post-image-accessibility.mjs
 
+      - name: "🧾 Check translation image attribution"
+        run: node scripts/check-translation-image-attribution.mjs
+
       - name: "📌 Check E2E content pins"
         run: node scripts/e2e-scope.mjs --check
 
