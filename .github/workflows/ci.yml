@@ -107,10 +107,10 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
 
-      # SPECS를 ${{ }}로 bash 본문에 보간하면 스크립트 인젝션 표면이 된다 — env로 넘긴다
       - name: Install Chromium and system dependencies
         run: pnpm exec playwright install --with-deps chromium
 
+      # SPECS를 ${{ }}로 bash 본문에 보간하면 스크립트 인젝션 표면이 된다 — env로 넘긴다
       - name: "🧪 Run E2E tests"
         env:
           SPECS: ${{ steps.e2e-scope.outputs.specs }}
@@ -118,4 +118,4 @@ jobs:
           # ALL은 "인자 없이 전체"라는 뜻이다. 인자를 비워 pnpm test 한 경로로
           # 합치면 package.json의 test 스크립트가 두 경로로 갈리지 않는다.
           if [ "$SPECS" = "ALL" ]; then SPECS=""; fi
-          pnpm test --workers=2 $SPECS
+          pnpm test $SPECS
