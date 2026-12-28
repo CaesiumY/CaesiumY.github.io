@@ -19,5 +19,14 @@ export default [
     files: [".claude/skills/**/scripts/**"],
     rules: { "no-console": "off" },
   },
-  { ignores: ["dist/**", ".astro", "public/pagefind/**"] },
+  {
+    ignores: [
+      "dist/**",
+      ".astro",
+      "public/pagefind/**",
+      // git이 추적하지 않는 로컬 폴더: 다른 브랜치의 작업 사본과 Obsidian 플러그인 (사용자 승인)
+      ".claude/worktrees/**",
+      "contents/.obsidian/**",
+    ],
+  },
 ];
